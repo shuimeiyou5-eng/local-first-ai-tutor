@@ -1,0 +1,138 @@
+# local-first-ai-tutor
+
+ローカルファーストのAI家庭教師・学習エージェントです。学習者の答案は
+本人のPCの外に出さず、AIは「下書きを作る相棒」であって、採点の
+門番にはなりません。
+
+**状態：初期段階、未リリース。** 以下に書いた中核機能は実装済みで
+テストも通っており、簡単なローカルWeb画面もあります。配布用
+リリースはまだ無く、利用者数や採用実績について主張できるものは
+ありません。何ができていて何がまだかは [ROADMAP.md](ROADMAP.md) を
+見てください。
+
+## 原則
+
+1. **答案はローカル、要約だけ同期。** 答案や自由記述そのものは
+   学習者のPC内に置き、外に出してよいのは要約（問題ID・単元・
+   正誤／未判定・ヒント使用回数・日時）だけです。
+2. **AIは下書き、確定は独立検証。** AIの解説は常に「下書き」と
+   明示します。「verified（検証済み）」になるのは、数学的な同値判定
+   や固定正答との照合など、AIに依存しない確認を通ったものだけです。
+3. **「未判定」は正式な結果。** 数学の答案を読み取れない・判定
+   できないときは `undecided`（未判定）とし、黙って不正解には
+   しません。習熟度の計算にも入れません。
+4. **AI未接続でも動く。** 採点と今日のクエスト生成は固定正答と
+   決定的なルールで動きます。AIは依頼文コピー方式からローカル
+   モデルへ差し替え可能な部品です。
+5. **推測で埋めない。** 事実は公式情報で確認してから登録します。
+   分からないことは分からないと言います。
+
+## 今できること
+
+- 数学の**正確な**同値採点（Fraction係数の有理関数正規化。
+  `(x-3)(x-2)` = `x^2-5x+6`、`2^7` = `128`、`1/2` = `0.5` ですが、
+  `0` と `0.0000000001` は別物、`x/x` と `1` は定義域が違うため
+  検証済み同値にはなりません）。答案の形（因数分解／展開／数値）は
+  同値性とは別に判定し、正確な文法の外は暫定判定（verifiedには
+  ならない）です。英語採点（空白の揺れは吸収、大文字・小文字は
+  既定で区別）、完全一致採点もあり、いずれも `undecided` 状態が
+  あります。詳しくは [docs/grading.md](docs/grading.md) へ。
+- ローカルWeb画面（日本語／英語切替、標準ライブラリのみ、
+  `127.0.0.1` のみに接続受付、スマホ表示対応）：サンプル問題の
+  選択、段階ヒント、答案提出と採点結果、今日のクエスト、苦手
+  単元の復習リスト。正答はブラウザへ送らず、APIにはセッション
+  トークンとループバックのHost/Origin検証（CSRF・DNSリバインディング
+  対策）がかかります。
+- 学習記録は自分のPC内のJSONファイル（既定
+  `data/learning_records.json`、gitignore済み）に保存。要約のみで、
+  提出した答案自体は保存しません。
+- 苦手単元リストと、10分しか無くても計画が作れる決定的な
+  クエスト生成。
+- AIの手助けは、本人が求めたときだけ：
+  - 依頼文コピー方式（答案は既定で含めません。含める場合は
+    明示的な選択＋警告表示）
+  - ローカルのOllama接続（ループバックのみ、プロキシ無効、
+    リダイレクト拒否）。出力は「下書き」と明示し、Ollamaが
+    動いていないときは、成功したふりをせず「使えません」と
+    表示します。
+
+サンプル問題はPythonパッケージに同梱されているため、インストール
+したコピーだけでも動きます。まだ無いもの：アカウントやクラウド
+同期、教材ファイルの取り込み、同梱サンプル以外の教材ライブラリ。
+実Ollama接続と、GitHub Actions／Playwright E2Eワークフローは
+書いてありますが、このチェックアウトからは実サーバー／CIでの
+動作確認ができていません。詳しくは [ROADMAP.md](ROADMAP.md) へ。
+
+## 使い方
+
+Python 3.10以上が必要です。外部ライブラリは不要です。
+
+### Windows
+
+1. <https://www.python.org/downloads/> からPythonを入れ、セット
+   アップで **「Add python.exe to PATH」** にチェックを入れます。
+2. PowerShellを開いて実行します。
+
+```powershell
+git clone https://github.com/shuimeiyou5-eng/local-first-ai-tutor.git
+cd local-first-ai-tutor
+py -m tutor_agent demo
+py -m tutor_agent serve
+```
+
+3. ブラウザで <http://127.0.0.1:8765/> を開きます。止めるときは
+   PowerShellで `Ctrl+C` を押します。
+
+`git` が無い場合は、GitHubからZIPでダウンロードして展開し、
+展開したフォルダの中で同じ `py` コマンドを実行してください。
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/shuimeiyou5-eng/local-first-ai-tutor.git
+cd local-first-ai-tutor
+python3 -m tutor_agent demo
+python3 -m tutor_agent serve
+```
+
+その後 <http://127.0.0.1:8765/> を開きます。
+
+### 任意：ローカルOllama
+
+[Ollama](https://ollama.com/) を入れてモデルを取得し
+（`ollama pull llama3.1`）、Web画面にモデル名を入れて
+「ローカルOllamaに聞く」ボタンを押してください。通信先は自分のPC内の
+`127.0.0.1:11434` だけで、ボタンを押したときだけ接続します。
+
+## ライブラリとして使う
+
+```python
+from tutor_agent import Problem, UnitProgress, grade, plan_quest
+
+problem = Problem(
+    id="math-quadratic-factor-p01",
+    unit_id="math-quadratic",
+    prompt="Factor x^2 - 5x + 6.",
+    expected_answer="(x-2)(x-3)",
+    kind="math",
+    required_form="factored",
+)
+print(grade(problem, "(x-3)(x-2)"))   # status="correct", verified=True
+print(grade(problem, "I don't know")) # status="undecided", verified=False
+```
+
+## 開発
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/check_public.py   # 秘密情報・個人情報の混入検査
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md)、[PRIVACY.md](PRIVACY.md)、
+[SECURITY.md](SECURITY.md)、[docs/architecture.md](docs/architecture.md)、
+[docs/grading.md](docs/grading.md) も見てください。ブラウザE2Eテストは
+`tests_e2e/`（Playwright）にあり、CIで実行されます。
+
+## ライセンス
+
+MIT

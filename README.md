@@ -1,0 +1,148 @@
+# local-first-ai-tutor
+
+A local-first AI tutor and study agent: the learner's answers never leave
+their own machine, and the AI is a drafting partner — never the grading
+gatekeeper.
+
+**Status: early stage, pre-release.** The core described below is
+implemented and tested, and there is a simple local web UI. There is no
+packaged release yet, and no claim is made about users or adoption —
+there are none to report. See [ROADMAP.md](ROADMAP.md) for what is and
+is not built yet.
+
+## Principles
+
+1. **Answers stay local, summaries sync.** Raw answers and free-text work
+   stay on the learner's machine. Only a summary (problem id, unit,
+   correct/incorrect/undecided, hints used, timestamp) may leave it, so
+   progress can be viewed elsewhere without exposing the work itself.
+2. **AI drafts, independent checks verify.** An AI explanation is always
+   labelled a draft. A result becomes "verified" only through a check
+   that does not depend on the AI, such as mathematical equivalence or
+   matching a fixed expected answer.
+3. **Undecided is a real answer.** If the checker cannot parse or decide
+   a math answer, the result is `undecided` — never silently marked
+   incorrect, and never counted against the learner's mastery.
+4. **Works with no AI connected.** Grading and the daily quest run on
+   fixed answers and deterministic rules. AI help is an add-on that can
+   be swapped (copy-paste request → local model) without changing
+   screens or record formats.
+5. **No guessing.** Facts are registered only after checking an official
+   source. The tutor says "I don't know" instead of inventing.
+
+## What works today
+
+- Grading for math by **exact** equivalence (rational-function
+  normalization with `Fraction` coefficients: `(x-3)(x-2)` =
+  `x^2-5x+6`, `2^7` = `128`, `1/2` = `0.5`, but `0` != `0.0000000001`
+  and `x/x` is not verified-equal to `1` because the domains differ),
+  with answer-form requirements judged separately (a factoring problem
+  rejects the expanded polynomial), provisional sampling outside the
+  exact grammar (never `verified`), English (whitespace-tolerant,
+  case-sensitive by default), and exact text — all with an explicit
+  `undecided` state. See [docs/grading.md](docs/grading.md).
+- A local web UI in English and Japanese (standard library only, binds
+  to `127.0.0.1` only, responsive for phones): pick a sample problem,
+  reveal staged hints, submit an answer, see the grade, today's quest,
+  and weak units to review. Expected answers are never sent to the
+  browser; API calls require a per-session token and loopback
+  Host/Origin headers (CSRF / DNS-rebinding defence).
+- Local learning records in a JSON file on your machine
+  (`data/learning_records.json` by default, gitignored). Summaries only —
+  submitted answers are not stored.
+- Weak-unit review list and a deterministic daily quest that works even
+  with a 10-minute budget.
+- Optional AI help, only when you ask for it:
+  - a copy-paste request builder that does **not** include your answer
+    unless you explicitly opt in (with a warning), and
+  - a loopback-only Ollama adapter (proxies disabled, redirects
+    refused) whose output is labelled a draft. If Ollama is not
+    running, the UI says so instead of faking a reply.
+
+Sample problems are bundled inside the Python package, so an installed
+copy works without a repository checkout. Not built yet: accounts or
+cloud sync, material ingestion, and a content library beyond the
+bundled samples. A real Ollama connection and the GitHub Actions /
+Playwright E2E workflows are written but have not been verified on a
+live server / in CI from this checkout. See [ROADMAP.md](ROADMAP.md).
+
+## Quick start
+
+Requires Python 3.10 or newer. No third-party dependencies.
+
+### Windows
+
+1. Install Python from <https://www.python.org/downloads/> and tick
+   **"Add python.exe to PATH"** during setup.
+2. Open PowerShell and run:
+
+```powershell
+git clone https://github.com/shuimeiyou5-eng/local-first-ai-tutor.git
+cd local-first-ai-tutor
+py -m tutor_agent demo
+py -m tutor_agent serve
+```
+
+3. Open <http://127.0.0.1:8765/> in your browser. Press `Ctrl+C` in
+   PowerShell to stop.
+
+If `git` is not installed, download the repository as a ZIP from GitHub,
+extract it, and run the same `py` commands inside the extracted folder.
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/shuimeiyou5-eng/local-first-ai-tutor.git
+cd local-first-ai-tutor
+python3 -m tutor_agent demo
+python3 -m tutor_agent serve
+```
+
+Then open <http://127.0.0.1:8765/>.
+
+### Optional: local Ollama
+
+Install [Ollama](https://ollama.com/), pull a model
+(`ollama pull llama3.1`), then enter the model name in the web UI and
+press "Ask local Ollama". The request goes only to `127.0.0.1:11434` on
+your machine, and only when you press the button.
+
+## Using the library
+
+```python
+from tutor_agent import Problem, UnitProgress, grade, plan_quest
+
+problem = Problem(
+    id="math-quadratic-factor-p01",
+    unit_id="math-quadratic",
+    prompt="Factor x^2 - 5x + 6.",
+    expected_answer="(x-2)(x-3)",
+    kind="math",
+    required_form="factored",
+)
+print(grade(problem, "(x-3)(x-2)"))   # status="correct", verified=True
+print(grade(problem, "I don't know")) # status="undecided", verified=False
+
+quest = plan_quest(
+    [UnitProgress("english-grammar", attempts=10, correct=3)],
+    minutes_budget=10,
+)
+print(quest)  # one 10-minute item; short budgets still produce a plan
+```
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/check_public.py   # secret/personal-data scan
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md),
+[SECURITY.md](SECURITY.md), [docs/architecture.md](docs/architecture.md),
+[docs/grading.md](docs/grading.md), and [README.ja.md](README.ja.md)
+(Japanese). Browser E2E tests live in `tests_e2e/` (Playwright) and run
+in CI; they are not part of unit-test discovery.
+
+## License
+
+MIT
