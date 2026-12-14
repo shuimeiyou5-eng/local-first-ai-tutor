@@ -52,7 +52,11 @@ def main() -> int:
         try:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 900})
+                # The app serves a strict CSP (no unsafe-eval), which
+                # blocks Playwright string evaluation; bypass it in
+                # the test context only, never in the app itself.
+                context = browser.new_context(bypass_csp=True)
+                page = context.new_page(viewport={"width": 1280, "height": 900})
                 page.goto(base)
                 # Options inside a closed <select> are never "visible",
                 # so wait for attachment rather than visibility.
@@ -123,12 +127,14 @@ def main() -> int:
                 page.select_option("#lang-select", "en")
 
                 # Mobile viewport: screenshot + no horizontal overflow.
-                mobile = browser.new_page(
+                mobile = context.new_page(
                     viewport={"width": 390, "height": 844},
                     is_mobile=True, has_touch=True,
                 )
                 mobile.goto(base)
-                mobile.wait_for_selector("#problem-select option")
+                mobile.wait_for_selector(
+                    "#problem-select option", state="attached"
+                )
                 overflow = mobile.evaluate(
                     "document.documentElement.scrollWidth"
                     " - document.documentElement.clientWidth"
