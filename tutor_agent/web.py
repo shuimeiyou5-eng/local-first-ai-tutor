@@ -714,7 +714,7 @@ $("ollama-btn").addEventListener("click", async () => {
   const data = await post("/api/ollama", {problem_id: p.id,
     model: $("ollama-model").value});
   $("ollama-out").textContent = data.available
-    ? t("ollama_label") + "\n\n" + data.draft : t("ollama_unavailable");
+    ? t("ollama_label") + "\\n\\n" + data.draft : t("ollama_unavailable");
 });
 applyLanguage();
 loadProblems().then(loadQuest).catch((e) => alert(e.message));

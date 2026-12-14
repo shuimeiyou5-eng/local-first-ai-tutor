@@ -8,8 +8,11 @@ has not had a release yet; everything below is unreleased.
 ### Fixed
 
 - E2E: wait for problem `<option>` elements to be attached rather
-  than visible (options in a closed `<select>` are never visible);
-  the first CI run timed out on this. The unit-test workflow
+  than visible (options in a closed `<select>` are never visible).
+- Web UI script: a literal newline inside a JavaScript string made
+  the whole embedded script a syntax error, so the problem list
+  never loaded in a real browser (found by the CI E2E job). Fixed
+  and covered by a regression test. The unit-test workflow
   (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean
   install smoke test) passed in CI on 2026-12-14.
 

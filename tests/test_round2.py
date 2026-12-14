@@ -340,3 +340,11 @@ class WebSecurityTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndexHtmlScriptTest(unittest.TestCase):
+    def test_no_literal_newline_inside_js_string(self):
+        # Regression: a Python "\n" inside the embedded JS string
+        # produced a literal newline in the served script, which is a
+        # JS syntax error and left the problem list empty in CI E2E.
+        self.assertIn(r'+ "\n\n" + data.draft', _INDEX_HTML)
