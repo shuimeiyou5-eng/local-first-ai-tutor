@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-first-ai-tutor"
+version = "0.1.0.dev0"
+description = "Local-first AI tutor and study agent: answers stay on the learner's machine, only summaries sync, and AI drafts while independent checks verify."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["education", "tutor", "local-first", "privacy", "ollama"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+]
+
+[project.scripts]
+tutor-agent = "tutor_agent.__main__:main"
+
+[tool.setuptools]
+packages = ["tutor_agent"]
+
+[tool.setuptools.package-data]
+tutor_agent = ["data/*.json"]
