@@ -55,8 +55,11 @@ def main() -> int:
                 # The app serves a strict CSP (no unsafe-eval), which
                 # blocks Playwright string evaluation; bypass it in
                 # the test context only, never in the app itself.
-                context = browser.new_context(bypass_csp=True)
-                page = context.new_page(viewport={"width": 1280, "height": 900})
+                context = browser.new_context(
+                    bypass_csp=True,
+                    viewport={"width": 1280, "height": 900},
+                )
+                page = context.new_page()
                 page.goto(base)
                 # Options inside a closed <select> are never "visible",
                 # so wait for attachment rather than visibility.
@@ -127,10 +130,12 @@ def main() -> int:
                 page.select_option("#lang-select", "en")
 
                 # Mobile viewport: screenshot + no horizontal overflow.
-                mobile = context.new_page(
+                mobile_context = browser.new_context(
+                    bypass_csp=True,
                     viewport={"width": 390, "height": 844},
                     is_mobile=True, has_touch=True,
                 )
+                mobile = mobile_context.new_page()
                 mobile.goto(base)
                 mobile.wait_for_selector(
                     "#problem-select option", state="attached"
