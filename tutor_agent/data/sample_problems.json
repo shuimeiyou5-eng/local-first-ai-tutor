@@ -1,0 +1,101 @@
+[
+  {
+    "expected_answer": "(x-2)(x-3)",
+    "hints": [
+      "Find two numbers that multiply to 6 and add to -5.",
+      "Both numbers are negative. Try -2 and -3."
+    ],
+    "id": "math-quadratic-factor-p01",
+    "kind": "math",
+    "prompt": "Factor x^2 - 5x + 6.",
+    "unit_id": "math-quadratic",
+    "required_form": "factored"
+  },
+  {
+    "expected_answer": "x^2+3x+2",
+    "hints": [
+      "Multiply each term in the first bracket by each term in the second.",
+      "x*x = x^2, x*2 + 1*x = 3x, 1*2 = 2."
+    ],
+    "id": "math-quadratic-expand-p01",
+    "kind": "math",
+    "prompt": "Expand (x + 1)(x + 2).",
+    "unit_id": "math-quadratic",
+    "required_form": "expanded"
+  },
+  {
+    "accepted_answers": [
+      "128"
+    ],
+    "expected_answer": "2^7",
+    "hints": [
+      "When multiplying powers with the same base, add the exponents."
+    ],
+    "id": "math-exponent-p01",
+    "kind": "math",
+    "prompt": "Simplify 2^3 * 2^4. Give the answer as a power of 2, like 2^7.",
+    "unit_id": "math-exponent"
+  },
+  {
+    "expected_answer": "1/2",
+    "hints": [
+      "Divide the top and bottom by their common factor, 2."
+    ],
+    "id": "math-fraction-p01",
+    "kind": "math",
+    "prompt": "Simplify the fraction 2/4.",
+    "unit_id": "math-fraction"
+  },
+  {
+    "expected_answer": "2x+6",
+    "hints": [
+      "Multiply both terms inside the bracket by 2."
+    ],
+    "id": "math-linear-expand-p01",
+    "kind": "math",
+    "prompt": "Expand 2(x + 3).",
+    "unit_id": "math-linear",
+    "required_form": "expanded"
+  },
+  {
+    "expected_answer": "goes",
+    "hints": [
+      "The subject is third person singular."
+    ],
+    "id": "english-grammar-p01",
+    "kind": "english",
+    "prompt": "Choose the correct word: She ___ to school by bus every day. (go / goes)",
+    "unit_id": "english-grammar"
+  },
+  {
+    "expected_answer": "went",
+    "hints": [
+      "It is an irregular verb; it does not end in -ed."
+    ],
+    "id": "english-grammar-p02",
+    "kind": "english",
+    "prompt": "Write the past tense of \"go\".",
+    "unit_id": "english-grammar"
+  },
+  {
+    "expected_answer": "an",
+    "hints": [
+      "Use \"an\" before a vowel sound."
+    ],
+    "id": "english-article-p01",
+    "kind": "english",
+    "prompt": "Choose the correct article: I saw ___ elephant at the zoo. (a / an)",
+    "unit_id": "english-article"
+  },
+  {
+    "expected_answer": "She goes to school.",
+    "hints": [
+      "A sentence starts with a capital letter.",
+      "A statement ends with a full stop."
+    ],
+    "id": "english-sentence-p01",
+    "kind": "english",
+    "prompt": "Rewrite with correct capitalization and punctuation: she goes to school",
+    "unit_id": "english-sentence"
+  }
+]
