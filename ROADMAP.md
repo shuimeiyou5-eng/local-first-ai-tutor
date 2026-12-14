@@ -41,12 +41,9 @@ only marked done when they are implemented and tested.
 
 ## Written but not yet verified
 
-- Playwright E2E workflow with screenshots — the unit-test workflow
-  (OS/Python matrix, fresh-install smoke test) passed in CI on
-  2026-12-14; the E2E job's first run failed on a selector-visibility
-  timeout and its fix is pending CI verification. No screenshot is
-  in the README until one is actually captured from the running UI
-  by the E2E job.
+- README screenshot — the Playwright E2E workflow passed in CI on
+  2026-12-14 and uploads screenshots as run artifacts, but none is
+  committed to the README yet.
 - Real Ollama connection — the adapter is tested with mocks and by
   its honest failure when Ollama is absent; no live Ollama server was
   available to verify against.

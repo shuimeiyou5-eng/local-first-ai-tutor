@@ -12,7 +12,8 @@ has not had a release yet; everything below is unreleased.
 - Web UI script: a literal newline inside a JavaScript string made
   the whole embedded script a syntax error, so the problem list
   never loaded in a real browser (found by the CI E2E job). Fixed
-  and covered by a regression test. The unit-test workflow
+  and covered by a regression test. Both CI workflows (unit tests
+  and Playwright E2E) passed on 2026-12-14. The unit-test workflow
   (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean
   install smoke test) passed in CI on 2026-12-14.
 
