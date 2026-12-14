@@ -1,12 +1,13 @@
 # Roadmap
 
-Honest status: this is an early-stage, pre-release project. Items are
-only marked done when they are implemented and tested.
+Honest status: this is an early-stage project; v0.1.0 was released on
+2026-12-14. Items are only marked done when they are implemented and
+tested.
 
 ## Order of work
 
-1. **Publish properly** — public repository with clean history, no
-   personal data, secret scan in CI. *(In progress.)*
+1. **Publish properly** — public repository, no personal data, secret
+   scan in CI. *(Done 2026-12-14; both CI workflows pass.)*
 2. **Fix bugs** — grading equivalence, undecided state, privacy of
    copy-paste requests, short-budget quests. *(Done for the known
    list; see CHANGELOG.)*
@@ -14,7 +15,7 @@ only marked done when they are implemented and tested.
    records, review scheduling, optional local Ollama. *(Done; see
    "Implemented" below.)*
 4. **v0.1.0 release** — tag a release once the simple version has been
-   used end-to-end and the docs match reality. *(Not yet.)*
+   used end-to-end and the docs match reality. *(Done 2026-12-14.)*
 5. **Third-party trial and feedback** — ask real learners to try it,
    collect issues, fix what breaks. *(Not yet; no users to report.)*
 6. **Continued improvement** — iterate on feedback, grow the original
@@ -47,8 +48,10 @@ only marked done when they are implemented and tested.
 - Real Ollama connection — the adapter is tested with mocks and by
   its honest failure when Ollama is absent; no live Ollama server was
   available to verify against.
-- Windows/macOS behaviour — covered by the CI matrix once it runs;
-  not verified on real machines yet.
+- Windows/macOS behaviour on real machines — the CI matrix
+  (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean-install
+  smoke test) passed on 2026-12-14, but no real Windows/macOS machine
+  has been tried yet.
 
 ## Planned (not implemented)
 

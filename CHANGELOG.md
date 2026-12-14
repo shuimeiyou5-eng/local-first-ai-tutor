@@ -5,6 +5,12 @@ follows a simple version scheme; 0.x means early stage.
 
 ## Unreleased
 
+### Fixed
+
+- Docs matched to reality after the v0.1.0 release: README (English
+  and Japanese) and ROADMAP no longer say "pre-release" / "not yet",
+  and the Windows/macOS CI result is recorded accurately.
+
 ## 0.1.0 - 2026-12-14
 
 ### Fixed
@@ -39,8 +45,8 @@ follows a simple version scheme; 0.x means early stage.
   reload-under-lock, atomic writes).
 - CI: Windows/macOS/Ubuntu x Python 3.10/3.12 matrix with a
   fresh-environment install smoke test, plus a Playwright E2E
-  workflow (tests_e2e/) capturing screenshots. Written but not yet
-  run in CI.
+  workflow (tests_e2e/) capturing screenshots; both workflows passed
+  in CI on 2026-12-14.
 
 - Math grading by equivalence (factor order, expanded form, powers,
   fractions/decimals, `sqrt(...)`) with a safe parser — no `eval`.

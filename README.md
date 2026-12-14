@@ -4,11 +4,10 @@ A local-first AI tutor and study agent: the learner's answers never leave
 their own machine, and the AI is a drafting partner — never the grading
 gatekeeper.
 
-**Status: early stage, pre-release.** The core described below is
-implemented and tested, and there is a simple local web UI. There is no
-packaged release yet, and no claim is made about users or adoption —
-there are none to report. See [ROADMAP.md](ROADMAP.md) for what is and
-is not built yet.
+**Status: early stage; v0.1.0 released on 2026-12-14.** The core
+described below is implemented and tested, and there is a simple local
+web UI. No claim is made about users or adoption — there are none to
+report. See [ROADMAP.md](ROADMAP.md) for what is and is not built yet.
 
 ## Principles
 
