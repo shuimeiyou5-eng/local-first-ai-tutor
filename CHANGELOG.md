@@ -5,6 +5,14 @@ has not had a release yet; everything below is unreleased.
 
 ## Unreleased
 
+### Fixed
+
+- E2E: wait for problem `<option>` elements to be attached rather
+  than visible (options in a closed `<select>` are never visible);
+  the first CI run timed out on this. The unit-test workflow
+  (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean
+  install smoke test) passed in CI on 2026-12-14.
+
 ### Added
 
 - Exact math grading: rational-function normalization with `Fraction`

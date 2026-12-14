@@ -62,9 +62,10 @@ is not built yet.
 Sample problems are bundled inside the Python package, so an installed
 copy works without a repository checkout. Not built yet: accounts or
 cloud sync, material ingestion, and a content library beyond the
-bundled samples. A real Ollama connection and the GitHub Actions /
-Playwright E2E workflows are written but have not been verified on a
-live server / in CI from this checkout. See [ROADMAP.md](ROADMAP.md).
+bundled samples. The unit-test GitHub Actions workflow (Windows /
+macOS / Ubuntu x Python 3.10/3.12, including a clean-install smoke
+test) passed in CI on 2026-12-14. A real Ollama connection has not
+been verified against a live server yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Quick start
 

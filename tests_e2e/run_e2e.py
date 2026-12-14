@@ -54,7 +54,11 @@ def main() -> int:
                 browser = playwright.chromium.launch()
                 page = browser.new_page(viewport={"width": 1280, "height": 900})
                 page.goto(base)
-                page.wait_for_selector("#problem-select option")
+                # Options inside a closed <select> are never "visible",
+                # so wait for attachment rather than visibility.
+                page.wait_for_selector(
+                    "#problem-select option", state="attached"
+                )
 
                 # Quest renders.
                 page.click("#quest-btn")
