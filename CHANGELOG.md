@@ -1,9 +1,11 @@
 # Changelog
 
 All notable changes to this project are documented here. This project
-has not had a release yet; everything below is unreleased.
+follows a simple version scheme; 0.x means early stage.
 
 ## Unreleased
+
+## 0.1.0 - 2026-12-14
 
 ### Fixed
 

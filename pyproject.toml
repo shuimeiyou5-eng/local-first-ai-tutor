@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "local-first-ai-tutor"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Local-first AI tutor and study agent: answers stay on the learner's machine, only summaries sync, and AI drafts while independent checks verify."
 readme = "README.md"
 requires-python = ">=3.10"

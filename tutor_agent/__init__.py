@@ -22,7 +22,7 @@ from .core import (
 from .problems import load_problems, problems_from_data
 from .storage import EXPORT_WARNING, REVIEW_INTERVALS_DAYS, LearningStore
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 __all__ = [
     "AttemptSummary",
