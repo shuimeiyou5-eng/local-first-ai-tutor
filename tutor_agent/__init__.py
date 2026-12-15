@@ -1,6 +1,7 @@
 """Local-first AI tutor and study agent.
 
-Answers stay on the learner's machine; only summaries sync. The AI is a
+Answers stay on the learner's machine by default; summary sync is
+designed but not implemented yet. The AI is a
 drafting partner, never the grading gatekeeper, and undecided results
 are reported as undecided — never as incorrect.
 """

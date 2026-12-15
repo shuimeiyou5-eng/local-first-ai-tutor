@@ -2,8 +2,9 @@
 
 Design principles (see docs/architecture.md and PRIVACY.md):
 
-- Answers stay on the learner's own machine. Only summaries sync, and a
-  summary never contains the submitted answer.
+- Answers stay on the learner's own machine by default. Summary sync
+  is designed but not implemented yet, and a summary never contains
+  the submitted answer.
 - The AI is a drafting partner, never the grading gatekeeper. A result is
   "verified" only when it passes a check that does not depend on the AI.
 - When a check cannot decide, the result is ``undecided`` — never silently

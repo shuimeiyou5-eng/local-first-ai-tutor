@@ -1,20 +1,26 @@
 # local-first-ai-tutor
 
-A local-first AI tutor and study agent: the learner's answers never leave
-their own machine, and the AI is a drafting partner — never the grading
-gatekeeper.
+An AI tutor that never lets the AI decide whether an answer is right:
+AI explanations are drafts, and grading is done by independent exact
+checks. Built by a technical-high-school student in Japan for exam
+study.
+
+![Demo: pick a problem, reveal a hint, answer, get graded locally](docs/images/demo.gif)
 
 **Status: early stage; v0.1.0 released on 2026-12-14.** The core
 described below is implemented and tested, and there is a simple local
-web UI. No claim is made about users or adoption — there are none to
-report. See [ROADMAP.md](ROADMAP.md) for what is and is not built yet.
+web UI. A real Ollama connection is not verified yet. No claim is made
+about users or adoption — there are none to report. See
+[ROADMAP.md](ROADMAP.md) for what is and is not built yet.
 
 ## Principles
 
-1. **Answers stay local, summaries sync.** Raw answers and free-text work
-   stay on the learner's machine. Only a summary (problem id, unit,
-   correct/incorrect/undecided, hints used, timestamp) may leave it, so
-   progress can be viewed elsewhere without exposing the work itself.
+1. **Answers stay local by default.** Answers stay on the learner's
+   machine by default. The only way an answer leaves is if the learner
+   explicitly opts in to including it in a copy-paste request for an
+   external AI service (with a warning). Summary sync is designed but
+   not implemented yet; if added, it will be opt-in, off by default,
+   and previewed before sending (see [PRIVACY.md](PRIVACY.md)).
 2. **AI drafts, independent checks verify.** An AI explanation is always
    labelled a draft. A result becomes "verified" only through a check
    that does not depend on the AI, such as mathematical equivalence or

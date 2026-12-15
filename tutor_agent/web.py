@@ -345,8 +345,9 @@ pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4;
 </select></label>
 </div>
 <p class="muted" data-i18n="intro">Runs entirely on this machine. Your answers
-are graded locally and never sent anywhere. AI output, when you ask for it,
-is a draft.</p>
+are graded locally and stay here by default — they leave only if you
+explicitly opt in to including one in a copy-paste request for an external
+AI service. AI output, when you ask for it, is a draft.</p>
 
 <section>
 <h2 data-i18n="quest_title">Today's quest</h2>
@@ -430,7 +431,7 @@ const TOKEN = "__TUTOR_TOKEN__";
 const STRINGS = {
   en: {
     language: "Language",
-    intro: "Runs entirely on this machine. Your answers are graded locally and never sent anywhere. AI output, when you ask for it, is a draft.",
+    intro: "Runs entirely on this machine. Your answers are graded locally and stay here by default — they leave only if you explicitly opt in to including one in a copy-paste request for an external AI service. AI output, when you ask for it, is a draft.",
     quest_title: "Today's quest", minutes: "Minutes available",
     show_quest: "Show quest", weak_title: "Weak units to review",
     practice_title: "Practice", mode: "Mode",
@@ -476,7 +477,7 @@ const STRINGS = {
   },
   ja: {
     language: "言語",
-    intro: "すべてこのPCの中で動きます。答案はローカルで採点され、どこにも送信されません。AIの出力は、頼んだ場合でも下書きです。",
+    intro: "すべてこの端末の中で動きます。答案はローカルで採点され、既定ではここに留まります。外に出るのは、外部AIサービス向けコピペ依頼文に自分の答えを含めることを明示的に選んだ場合だけです。AIの出力は、頼んだ場合でも下書きです。",
     quest_title: "今日のクエスト", minutes: "使える時間（分）",
     show_quest: "クエストを表示", weak_title: "復習すべき苦手単元",
     practice_title: "演習", mode: "モード",

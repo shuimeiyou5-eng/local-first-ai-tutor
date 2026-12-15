@@ -5,6 +5,12 @@ follows a simple version scheme; 0.x means early stage.
 
 ## Unreleased
 
+### Added
+
+- README demo GIF/screenshots and project story line; privacy wording
+  corrected so the copy-paste opt-in exception and the not-yet-built
+  summary sync are stated accurately.
+
 ### Fixed
 
 - Docs matched to reality after the v0.1.0 release: README (English

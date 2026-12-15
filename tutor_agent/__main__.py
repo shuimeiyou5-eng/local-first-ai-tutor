@@ -109,7 +109,7 @@ def _export(args: argparse.Namespace) -> int:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="tutor_agent",
-        description="Local-first AI tutor (answers never leave this machine).",
+        description="Local-first AI tutor (answers stay on this machine by default).",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

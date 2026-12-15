@@ -42,9 +42,8 @@ tested.
 
 ## Written but not yet verified
 
-- README screenshot — the Playwright E2E workflow passed in CI on
-  2026-12-14 and uploads screenshots as run artifacts, but none is
-  committed to the README yet.
+- README screenshot/demo GIF — done: captured from the local UI with
+  sample problems only and committed under docs/images/.
 - Real Ollama connection — the adapter is tested with mocks and by
   its honest failure when Ollama is absent; no live Ollama server was
   available to verify against.
