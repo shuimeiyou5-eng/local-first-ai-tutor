@@ -1,6 +1,6 @@
 # Privacy
 
-This project is local-first: your answers stay on your machine.
+This project is local-first: your answers stay on your machine by default.
 
 ## What is stored, and where
 
