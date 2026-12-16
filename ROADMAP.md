@@ -44,13 +44,20 @@ tested.
 
 - README screenshot/demo GIF — done: captured from the local UI with
   sample problems only and committed under docs/images/.
-- Real Ollama connection — the adapter is tested with mocks and by
-  its honest failure when Ollama is absent; no live Ollama server was
-  available to verify against.
+- Real Ollama connection — verified on 2026-12-16 on one Windows 11
+  Pro machine with `qwen2.5:0.5b` (CPU only): grading and a labelled
+  draft explanation were confirmed end to end (see the
+  [verification report](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)).
+  Larger models (3B+), GPU setups, wrong-answer hints, repeated
+  requests, and Ollama-absent/timeout behaviour on a live server are
+  not verified yet. Note the generated explanation was in English
+  under the Japanese UI; answer-language handling is an open
+  improvement item.
 - Windows/macOS behaviour on real machines — the CI matrix
   (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean-install
-  smoke test) passed on 2026-12-14, but no real Windows/macOS machine
-  has been tried yet.
+  smoke test) passed on 2026-12-14. One real Windows 11 Pro machine
+  has been tried (see above); no real macOS machine has been tried
+  yet.
 
 ## Planned (not implemented)
 

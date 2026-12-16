@@ -8,7 +8,10 @@ AIの解説は下書きで、採点は独立した正確な判定で行います
 
 **状態：初期段階。v0.1.0を2026-12-14にリリース済み。** 以下に書いた
 中核機能は実装済みでテストも通っており、簡単なローカルWeb画面も
-あります。実Ollama接続は未検証です。利用者数や採用実績について
+あります。実Ollama接続は、2026-12-16にWindows 11 Proの実機1台で
+小型モデル（`qwen2.5:0.5b`、CPUのみ）を使って確認済みです
+（[検証レポート](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)）。
+より大きいモデルやGPU環境、他の環境では未検証です。利用者数や採用実績について
 主張できるものはありません。
 何ができていて何がまだかは [ROADMAP.md](ROADMAP.md) を見てください。
 
@@ -66,8 +69,10 @@ AIの解説は下書きで、採点は独立した正確な判定で行います
 同期、教材ファイルの取り込み、同梱サンプル以外の教材ライブラリ。
 単体テストのGitHub Actionsワークフロー（Windows／macOS／Ubuntu ×
 Python 3.10/3.12、新規インストール確認を含む）は2026-12-14にCIで
-成功しました。実Ollama接続は実サーバーでの動作確認がまだです。
-詳しくは [ROADMAP.md](ROADMAP.md) へ。
+成功しました。実Ollama接続は、2026-12-16にWindows 11 Proの実機で
+`qwen2.5:0.5b`（CPUのみ）を使って実サーバーで確認済みです
+（[検証レポート](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)）。
+他のモデル・環境は未検証です。詳しくは [ROADMAP.md](ROADMAP.md) へ。
 
 ## 使い方
 

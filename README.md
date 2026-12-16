@@ -9,7 +9,10 @@ study.
 
 **Status: early stage; v0.1.0 released on 2026-12-14.** The core
 described below is implemented and tested, and there is a simple local
-web UI. A real Ollama connection is not verified yet. No claim is made
+web UI. A real Ollama connection was verified on one Windows 11 Pro
+machine with a small CPU-only model (`qwen2.5:0.5b`) on 2026-12-16;
+larger models, GPU setups, and other environments are not verified yet
+(see the [verification report](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)). No claim is made
 about users or adoption — there are none to report. See
 [ROADMAP.md](ROADMAP.md) for what is and is not built yet.
 
@@ -69,8 +72,12 @@ copy works without a repository checkout. Not built yet: accounts or
 cloud sync, material ingestion, and a content library beyond the
 bundled samples. The unit-test GitHub Actions workflow (Windows /
 macOS / Ubuntu x Python 3.10/3.12, including a clean-install smoke
-test) passed in CI on 2026-12-14. A real Ollama connection has not
-been verified against a live server yet. See [ROADMAP.md](ROADMAP.md).
+test) passed in CI on 2026-12-14. A real Ollama connection was
+verified against a live server on one Windows 11 Pro machine with
+`qwen2.5:0.5b` (CPU only) on 2026-12-16 — see the
+[verification report](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757).
+Other models and environments remain unverified; see
+[ROADMAP.md](ROADMAP.md).
 
 ## Quick start
 
