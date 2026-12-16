@@ -348,3 +348,17 @@ class IndexHtmlScriptTest(unittest.TestCase):
         # produced a literal newline in the served script, which is a
         # JS syntax error and left the problem list empty in CI E2E.
         self.assertIn(r'+ "\n\n" + data.draft', _INDEX_HTML)
+
+
+class FormMismatchDisplayTest(unittest.TestCase):
+    def test_equivalent_message_only_for_math_form(self):
+        # x^2-5x+7 is neither equivalent nor factored: form_ok is False,
+        # but the UI must not claim equivalence. Only method == math_form
+        # (equivalent, wrong form) may show the form_mismatch message.
+        self.assertIn('data.method === "math_form"', _INDEX_HTML)
+        self.assertNotIn('data.form_ok === false', _INDEX_HTML)
+        problem = math("(x-2)(x-3)", required_form="factored")
+        self.assertEqual(grade(problem, "x^2-5x+6").method, "math_form")
+        wrong = grade(problem, "x^2-5x+7")
+        self.assertEqual((wrong.status, wrong.method, wrong.form_ok),
+                         ("incorrect", "math_exact", False))

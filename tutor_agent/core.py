@@ -1317,11 +1317,14 @@ class CopyPasteAdapter:
         problem: Problem,
         submitted: Optional[str] = None,
         include_answer: bool = False,
+        language: Optional[str] = None,
     ) -> str:
         if include_answer and (submitted is None or not submitted.strip()):
             raise ValueError(
                 "include_answer=True requires a non-empty submitted answer"
             )
+        if language not in (None, "en", "ja"):
+            raise ValueError("language must be 'en' or 'ja'")
         lines = [
             "You are a tutor. Explain the fundamental reason behind the "
             "solution, show the intermediate steps, and use simple words "
@@ -1331,6 +1334,10 @@ class CopyPasteAdapter:
             "",
             f"Problem: {problem.prompt}",
         ]
+        if language == "ja":
+            lines += ["", "Answer in Japanese."]
+        elif language == "en":
+            lines += ["", "Answer in English."]
         if include_answer:
             lines += [
                 "",

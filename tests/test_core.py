@@ -368,5 +368,15 @@ class SummaryContextFieldsTest(unittest.TestCase):
             AttemptSummary.from_attempt(FACTOR, result, duration_seconds=-1)
 
 
+
+class CopyPasteLanguageTest(unittest.TestCase):
+    def test_japanese_ui_requests_japanese_answer(self):
+        text = CopyPasteAdapter().build_request(FACTOR, language="ja")
+        self.assertIn("Answer in Japanese.", text)
+
+    def test_unknown_language_rejected(self):
+        with self.assertRaises(ValueError):
+            CopyPasteAdapter().build_request(FACTOR, language="fr")
+
 if __name__ == "__main__":
     unittest.main()

@@ -277,7 +277,8 @@ class TutorApp:
         )
         return {"request": text, "includes_answer": include_answer}
 
-    def ollama_explain(self, problem_id: object, model: object) -> dict:
+    def ollama_explain(self, problem_id: object, model: object,
+                       language: object = "en") -> dict:
         """Explicit, learner-triggered local-AI draft explanation."""
         problem = self._problem(problem_id)
         if (
@@ -287,8 +288,12 @@ class TutorApp:
             or any(ch.isspace() or ord(ch) < 32 for ch in model)
         ):
             raise ValueError("model must be a short model name")
+        if language not in ("en", "ja"):
+            raise ValueError("language must be 'en' or 'ja'")
         adapter = self._ollama_factory(model.strip())
-        prompt = CopyPasteAdapter().build_request(problem)
+        prompt = CopyPasteAdapter().build_request(
+            problem, language=language  # type: ignore[arg-type]
+        )
         try:
             reply = adapter.generate(prompt)
         except OllamaUnavailableError as exc:
@@ -689,7 +694,7 @@ $("grade-btn").addEventListener("click", async () => {
   let text = t(data.status) + " (" +
     (data.verified ? t("verified")
       : data.provisional ? t("provisional") : t("not_verified")) + ")";
-  if (data.form_ok === false) text += " " + t("form_mismatch");
+  if (data.method === "math_form") text += " " + t("form_mismatch");
   text += " " + t("next_review", {n: data.next_review_days});
   $("grade-result").textContent = text;
   loadQuest().catch(() => {});
@@ -714,7 +719,7 @@ $("ollama-btn").addEventListener("click", async () => {
   const p = currentProblem();
   $("ollama-out").textContent = t("ollama_asking");
   const data = await post("/api/ollama", {problem_id: p.id,
-    model: $("ollama-model").value});
+    model: $("ollama-model").value, language: lang});
   $("ollama-out").textContent = data.available
     ? t("ollama_label") + "\\n\\n" + data.draft : t("ollama_unavailable");
 });
@@ -941,7 +946,8 @@ def make_handler(
                     )
                 elif parsed.path == "/api/ollama":
                     result = app.ollama_explain(
-                        body.get("problem_id"), body.get("model")
+                        body.get("problem_id"), body.get("model"),
+                        language=body.get("language", "en"),
                     )
                 else:
                     self._send_json(404, {"error": "not found"})
