@@ -7,6 +7,9 @@ follows a simple version scheme; 0.x means early stage.
 
 ### Added
 
+- Added links in both READMEs to the Zenn write-up and its
+  AI-translated English version, with the Japanese original identified
+  as authoritative.
 - README demo GIF/screenshots and project story line; privacy wording
   corrected so the copy-paste opt-in exception and the not-yet-built
   summary sync are stated accurately.

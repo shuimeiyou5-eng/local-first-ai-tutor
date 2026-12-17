@@ -15,6 +15,12 @@ AIの解説は下書きで、採点は独立した正確な判定で行います
 主張できるものはありません。
 何ができていて何がまだかは [ROADMAP.md](ROADMAP.md) を見てください。
 
+**解説記事（Zenn）：** [工業高校生が作った、AIに採点を任せないローカル家庭教師](https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062)
+（[English version](https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062?locale=en)）
+— 数学答案の「未判定」設計と、2026-12-16に行ったOllama接続の
+初回実機検証の記録です。英語版はZennによるAI翻訳で、誤りを含む
+可能性があります。内容は日本語原文が正です。
+
 ## 原則
 
 1. **答案は既定ではローカルに留まります。** 答案は既定では本人の

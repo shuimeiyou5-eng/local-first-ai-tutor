@@ -16,6 +16,14 @@ larger models, GPU setups, and other environments are not verified yet
 about users or adoption — there are none to report. See
 [ROADMAP.md](ROADMAP.md) for what is and is not built yet.
 
+**Write-up (Zenn):** [Built by a Technical High School Student: A Local
+Tutor That Doesn't Leave Grading to AI](https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062?locale=en)
+— design notes on the `undecided` grading state and the initial local
+Ollama test on real hardware (2026-12-16). The English version is
+AI-translated by Zenn and may contain errors; the
+[Japanese original](https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062)
+is authoritative.
+
 ## Principles
 
 1. **Answers stay local by default.** Answers stay on the learner's
