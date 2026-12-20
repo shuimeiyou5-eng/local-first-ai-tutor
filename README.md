@@ -7,7 +7,8 @@ study.
 
 ![Demo: pick a problem, reveal a hint, answer, get graded locally](docs/images/demo.gif)
 
-**Status: early stage; v0.1.0 released on 2026-12-14.** The core
+**Status: early stage; v0.1.0 released on 2026-12-14, v0.2.0 in
+preparation (not yet released).** The core
 described below is implemented and tested, and there is a simple local
 web UI. A real Ollama connection was verified on one Windows 11 Pro
 machine with a small CPU-only model (`qwen2.5:0.5b`) on 2026-12-16;
@@ -60,25 +61,60 @@ is authoritative.
 - A local web UI in English and Japanese (standard library only, binds
   to `127.0.0.1` only, responsive for phones): pick a sample problem,
   reveal staged hints, submit an answer, see the grade, today's quest,
-  and weak units to review. Expected answers are never sent to the
-  browser; API calls require a per-session token and loopback
+  and weak units to review. Expected answers are not included in API
+  responses to the browser; API calls require a per-session token and loopback
   Host/Origin headers (CSRF / DNS-rebinding defence).
+- **Your own problems**: add a problem from the web UI (prompt,
+  expected answer, unit, kind — math / English / exact text — optional
+  hints, required answer form for math, case sensitivity for English)
+  and study it exactly like a bundled sample: grading, hints, quest,
+  weak units and records all include it. User problems are stored in
+  a JSON file on your machine (`data/user_problems.json` by default;
+  only that default location in a repository checkout is gitignored,
+  so a custom `--user-problems` path may be tracked or synced by
+  other tools — choose it accordingly). Limits: up to 500 problems,
+  prompt up to 2000 characters, expected answer up to 1000, up to 10
+  hints. The expected answer is not included in responses to the
+  browser, so a problem cannot be edited after adding — delete it and
+  add it again to change it. Bundled samples cannot be deleted. Only
+  add problems you made yourself or are allowed to use. A math
+  expected answer must itself grade as correct (undefined answers
+  such as `1/0`, unit-bearing answers such as `5 cm` — letters are
+  read as variables — or an answer not in the required form are
+  rejected at registration; use exact text kind for unit answers).
+  Deleting a problem discards its review schedule; re-adding it does
+  not restore the schedule.
 - Local learning records in a JSON file on your machine
-  (`data/learning_records.json` by default, gitignored). Summaries only —
-  submitted answers are not stored.
+  (`data/learning_records.json` by default; gitignored at that
+  default location). Summaries only — submitted answers are not
+  stored. The records export does **not** include problems you
+  added; back up `data/user_problems.json` separately. CLI export
+  (`--out`) only creates a new file and never overwrites an
+  existing one — there is no `--force`, so choose a new file name
+  each time (see
+  [PRIVACY.md](PRIVACY.md) for backup/restore steps). If a data file
+  is corrupt, it is backed up and writing/export pause — even after
+  restarting — until you explicitly choose to use a restored file or
+  start fresh in the UI banner or via the `recover` command; empty
+  data is never silently continued.
 - Weak-unit review list and a deterministic daily quest that works even
   with a 10-minute budget.
 - Optional AI help, only when you ask for it:
-  - a copy-paste request builder that does **not** include your answer
-    unless you explicitly opt in (with a warning), and
-  - a loopback-only Ollama adapter (proxies disabled, redirects
-    refused) whose output is labelled a draft. If Ollama is not
-    running, the UI says so instead of faking a reply.
+  - a copy-paste request builder that contains the problem prompt
+    text and does **not** include your answer unless you explicitly
+    opt in (with a warning) — pasting it into an external AI service
+    sends the prompt there, and
+  - an Ollama adapter that talks only to the configured loopback
+    endpoint (proxies disabled, redirects refused) and sends it the
+    problem prompt; what that endpoint does beyond this app is
+    outside this app's control. Its output is labelled a draft. If
+    Ollama is not running, the UI says so instead of faking a reply.
 
 Sample problems are bundled inside the Python package, so an installed
 copy works without a repository checkout. Not built yet: accounts or
-cloud sync, material ingestion, and a content library beyond the
-bundled samples. The unit-test GitHub Actions workflow (Windows /
+cloud sync, automatic material ingestion from your files, and a
+content library beyond the bundled samples and problems you add
+yourself. The unit-test GitHub Actions workflow (Windows /
 macOS / Ubuntu x Python 3.10/3.12, including a clean-install smoke
 test) passed in CI on 2026-12-14. A real Ollama connection was
 verified against a live server on one Windows 11 Pro machine with
@@ -119,7 +155,10 @@ python3 -m tutor_agent demo
 python3 -m tutor_agent serve
 ```
 
-Then open <http://127.0.0.1:8765/>.
+Then open <http://127.0.0.1:8765/>. To study your own material, use
+"Add your own problem" in the web UI; it is saved in
+`data/user_problems.json` next to your learning records (override with
+`--user-problems PATH`).
 
 ### Optional: local Ollama
 

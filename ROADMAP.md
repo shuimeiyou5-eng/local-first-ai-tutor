@@ -37,8 +37,18 @@ tested.
 - Local records (summaries only), weak-unit list, quest with rationale,
   spaced review at 1/3/7/14/30 days (hidden until due), JSON export
   with privacy warning.
-- Copy-paste AI requests (answer excluded by default) and loopback-only
-  Ollama drafts on explicit request.
+- Copy-paste AI requests (prompt included, answer excluded by
+  default) and loopback-only Ollama drafts on explicit request;
+  both send the problem prompt text, stated in the UI.
+- User-added problems from the web UI (v0.2.0, unreleased): prompt,
+  expected answer, unit, kind, hints, math answer form and English
+  case sensitivity, stored in a local JSON file
+  (`data/user_problems.json` by default; size/count limits, unique
+  corrupt-file backups, load-error write blocking) and merged with
+  the bundled samples everywhere. Delete is supported; editing is
+  not, because expected answers are not included in API responses
+  to the browser. This is a hand-entry tool, not yet a complete
+  daily-driver content library.
 
 ## Written but not yet verified
 
@@ -74,7 +84,9 @@ tested.
 - **Exam-date registry**: dates entered manually only, with a source
   URL required; never guess or auto-fill future dates.
 - **Material ingestion**: drop in your own files and generate problems
-  and lessons from them locally.
+  and lessons from them locally. (Typing in your own problems by hand
+  in the web UI is implemented; automatic generation from files is
+  not.)
 - **Summary sync** (opt-in, off by default, preview before sending).
 - **More original sample problems** across subjects and units.
 - **Model-selection test** before any local model is trusted for

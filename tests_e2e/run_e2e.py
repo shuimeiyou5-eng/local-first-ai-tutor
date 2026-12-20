@@ -9,7 +9,8 @@ in the separate e2e workflow and uploads the screenshots as artifacts.
 
 Flows covered: page load, quest, hint reveal in study mode, problem
 switch resetting answer/consent/self-evaluation/support/hints,
-correct/incorrect/undecided grading, language toggle (en/ja), and a
+correct/incorrect/undecided grading, adding and deleting a
+user problem, language toggle (en/ja), and a
 mobile-viewport screenshot with a horizontal-overflow check.
 """
 
@@ -22,7 +23,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tutor_agent import LearningStore, load_problems  # noqa: E402
+from tutor_agent import (  # noqa: E402
+    LearningStore,
+    UserProblemStore,
+    load_problems,
+)
 from tutor_agent.web import TutorApp, make_server  # noqa: E402
 
 ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
@@ -43,7 +48,12 @@ def main() -> int:
     ARTIFACTS.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         store = LearningStore(Path(tmp) / "records.json")
-        app = TutorApp(load_problems(), store)
+        app = TutorApp(
+            load_problems(), store,
+            user_problem_store=UserProblemStore(
+                Path(tmp) / "user_problems.json"
+            ),
+        )
         server = make_server(app, host="127.0.0.1", port=0)
         port = server.server_address[1]
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -117,6 +127,40 @@ def main() -> int:
                 page.wait_for_function(
                     "document.getElementById('grade-result')"
                     ".textContent.includes('Undecided')"
+                )
+
+                # Add a user problem, grade it, then delete it.
+                page.fill("#new-prompt", "Factor x^2 - 16.")
+                page.fill("#new-expected", "(x-4)(x+4)")
+                page.fill("#new-unit", "my-quadratic")
+                page.select_option("#new-kind", "math")
+                page.select_option("#new-required-form", "factored")
+                page.fill("#new-hints", "Difference of squares.")
+                page.click("#add-problem-btn")
+                page.wait_for_function(
+                    "document.getElementById('add-problem-status')"
+                    ".textContent.includes('added')"
+                )
+                assert "Factor x^2 - 16." in page.text_content(
+                    "#problem-prompt"
+                )
+                page.fill("#answer", "(x+4)(x-4)")
+                page.click("#grade-btn")
+                page.wait_for_function(
+                    "document.getElementById('grade-result')"
+                    ".textContent.includes('Correct')"
+                )
+                # Invalid input shows a clear error and adds nothing.
+                page.click("#add-problem-btn")
+                page.wait_for_function(
+                    "document.getElementById('add-problem-status')"
+                    ".textContent.includes('prompt')"
+                )
+                page.on("dialog", lambda dialog: dialog.accept())
+                page.click("#delete-problem-btn")
+                page.wait_for_function(
+                    "document.getElementById('delete-problem-status')"
+                    ".textContent.includes('deleted')"
                 )
 
                 # Language toggle to Japanese and back.

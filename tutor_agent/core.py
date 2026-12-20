@@ -886,10 +886,12 @@ def _grade_math(problem: Problem, submitted: str, expected: str) -> GradeResult:
         )
     try:
         expected_node = _parse_math(expected)
-    except _MathError as exc:
+    except _MathError:
+        # No detail here: anything derived from the expected answer
+        # must not reach the browser through an error message.
         return GradeResult(
             "undecided", False, "math_equivalence",
-            f"the expected answer could not be parsed ({exc}); "
+            "the expected answer could not be parsed; "
             "this is a problem-configuration issue, not a wrong answer",
         )
 
@@ -898,19 +900,40 @@ def _grade_math(problem: Problem, submitted: str, expected: str) -> GradeResult:
     # (a) Mathematical equivalence, exact where possible.
     try:
         submitted_norm = _normalize(submitted_node)
-        expected_norm = _normalize(expected_node)
     except _DomainError as exc:
         return GradeResult(
             "undecided", False, "math_equivalence",
-            f"the expression is undefined ({exc})", form_ok=form_ok,
+            f"the submitted expression is undefined ({exc})",
+            form_ok=form_ok,
         )
     except _UnsupportedMath:
-        equivalence = _sampling_equivalence(submitted_node, expected_node)
+        submitted_norm = None
     except _MathError as exc:
         return GradeResult(
             "undecided", False, "math_equivalence",
-            f"could not check the answer exactly ({exc})", form_ok=form_ok,
+            f"could not check the submitted answer exactly ({exc})",
+            form_ok=form_ok,
         )
+    try:
+        expected_norm = _normalize(expected_node)
+    except _DomainError:
+        return GradeResult(
+            "undecided", False, "math_equivalence",
+            "the expected answer is undefined; "
+            "this is a problem-configuration issue, not a wrong answer",
+            form_ok=form_ok,
+        )
+    except _UnsupportedMath:
+        expected_norm = None
+    except _MathError:
+        return GradeResult(
+            "undecided", False, "math_equivalence",
+            "the expected answer could not be checked exactly; "
+            "this is a problem-configuration issue, not a wrong answer",
+            form_ok=form_ok,
+        )
+    if submitted_norm is None or expected_norm is None:
+        equivalence = _sampling_equivalence(submitted_node, expected_node)
     else:
         cross_left = _poly_mul(submitted_norm.num, expected_norm.den)
         cross_right = _poly_mul(expected_norm.num, submitted_norm.den)
@@ -976,7 +999,10 @@ def preview_math(text: str) -> dict:
                 if constant.denominator == 1
                 else f"{constant.numerator}/{constant.denominator}"
             )
-            value = float(constant)
+            try:
+                value = float(constant)
+            except OverflowError:
+                value = None  # exact_text still carries the value
     except _MathError:
         pass
     if value is None:

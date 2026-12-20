@@ -20,24 +20,41 @@ from .core import (
     preview_math,
     route_tier,
 )
-from .problems import load_problems, problems_from_data
-from .storage import EXPORT_WARNING, REVIEW_INTERVALS_DAYS, LearningStore
+from .problems import (
+    ProblemValidationError,
+    build_user_problem,
+    load_problems,
+    problems_from_data,
+)
+from .storage import (
+    DEFAULT_USER_PROBLEMS_PATH,
+    EXPORT_WARNING,
+    REVIEW_INTERVALS_DAYS,
+    LearningStore,
+    StorageUnavailableError,
+    UserProblemStore,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "AttemptSummary",
     "CopyPasteAdapter",
+    "DEFAULT_USER_PROBLEMS_PATH",
     "EXPORT_WARNING",
     "GradeResult",
     "LearningStore",
     "OllamaAdapter",
     "OllamaUnavailableError",
     "Problem",
+    "ProblemValidationError",
     "QuestItem",
     "REVIEW_INTERVALS_DAYS",
+    "StorageUnavailableError",
     "UnitProgress",
+    "UserProblemStore",
     "__version__",
+    "build_user_problem",
     "grade",
     "load_problems",
     "plan_quest",
