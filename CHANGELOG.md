@@ -3,10 +3,7 @@
 All notable changes to this project are documented here. This project
 follows a simple version scheme; 0.x means early stage.
 
-## 0.2.0 (unreleased)
-
-Version prepared in `pyproject.toml`; tagging and releasing wait for
-the maintainer's approval. The release date is added at release time.
+## 0.2.0
 
 ### Added
 

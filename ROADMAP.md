@@ -40,7 +40,7 @@ tested.
 - Copy-paste AI requests (prompt included, answer excluded by
   default) and loopback-only Ollama drafts on explicit request;
   both send the problem prompt text, stated in the UI.
-- User-added problems from the web UI (v0.2.0, unreleased): prompt,
+- User-added problems from the web UI (v0.2.0): prompt,
   expected answer, unit, kind, hints, math answer form and English
   case sensitivity, stored in a local JSON file
   (`data/user_problems.json` by default; size/count limits, unique
@@ -61,8 +61,10 @@ tested.
   Larger models (3B+), GPU setups, wrong-answer hints, repeated
   requests, and Ollama-absent/timeout behaviour on a live server are
   not verified yet. Note the generated explanation was in English
-  under the Japanese UI; answer-language handling is an open
-  improvement item.
+  under the Japanese UI; a code fix to pass the UI language to
+  Ollama requests was pushed on 2026-12-16, but whether the 0.5B
+  model actually follows the Japanese instruction on a real machine
+  has not been re-verified yet.
 - Windows/macOS behaviour on real machines — the CI matrix
   (Windows/macOS/Ubuntu x Python 3.10/3.12, including the clean-install
   smoke test) passed on 2026-12-14. One real Windows 11 Pro machine
