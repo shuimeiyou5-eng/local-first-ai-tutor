@@ -140,11 +140,18 @@ py -m tutor_agent demo
 py -m tutor_agent serve
 ```
 
+If `py` is not recognized, use `python` instead:
+
+```powershell
+python -m tutor_agent demo
+python -m tutor_agent serve
+```
+
 3. Open <http://127.0.0.1:8765/> in your browser. Press `Ctrl+C` in
    PowerShell to stop.
 
 If `git` is not installed, download the repository as a ZIP from GitHub,
-extract it, and run the same `py` commands inside the extracted folder.
+extract it, and run the same commands inside the extracted folder (using `python` instead of `py` if needed).
 
 ### macOS / Linux
 
