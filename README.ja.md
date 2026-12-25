@@ -6,14 +6,15 @@ AIの解説は下書きで、採点は独立した正確な判定で行います
 
 ![画面例：問題を選ぶ、ヒントを見る、答える、ローカルで採点される](docs/images/ui-screenshot-ja.png)
 
-**状態：初期段階。v0.1.0を2026-12-14にリリース済み、v0.2.0は
-準備中（未リリース）。** 以下に書いた
+**状態：初期段階。v0.1.0を2026-12-14に、v0.2.0を2026-12-21に
+リリース済みです。** 以下に書いた
 中核機能は実装済みでテストも通っており、簡単なローカルWeb画面も
 あります。実Ollama接続は、2026-12-16にWindows 11 Proの実機1台で
 小型モデル（`qwen2.5:0.5b`、CPUのみ）を使って確認済みです
 （[検証レポート](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)）。
-より大きいモデルやGPU環境、他の環境では未検証です。利用者数や採用実績について
-主張できるものはありません。
+より大きいモデルやGPU環境、他の環境では未検証です。外部の利用実績として
+主張できるのは、[Issue #3](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/3)で
+報告されたWindows 11でのクイックスタート試行1件だけです。
 何ができていて何がまだかは [ROADMAP.md](ROADMAP.md) を見てください。
 
 **解説記事（Zenn）：** [工業高校生が作った、AIに採点を任せないローカル家庭教師](https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062)

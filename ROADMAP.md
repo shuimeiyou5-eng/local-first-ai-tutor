@@ -17,7 +17,10 @@ tested.
 4. **v0.1.0 release** — tag a release once the simple version has been
    used end-to-end and the docs match reality. *(Done 2026-12-14.)*
 5. **Third-party trial and feedback** — ask real learners to try it,
-   collect issues, fix what breaks. *(Not yet; no users to report.)*
+   collect issues, fix what breaks. *(Started: one external
+   quick-start trial on Windows 11 was reported in issue #3 on
+   2026-12-24, and the README `python` fallback came from it.
+   Broader learner feedback is still wanted.)*
 6. **Continued improvement** — iterate on feedback, grow the original
    problem set, keep maintenance visible. *(Ongoing after release.)*
 7. **Apply to support programs** (for example Codex for Open Source)

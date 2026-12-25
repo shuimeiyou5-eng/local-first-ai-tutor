@@ -7,14 +7,15 @@ study.
 
 ![Demo: pick a problem, reveal a hint, answer, get graded locally](docs/images/demo.gif)
 
-**Status: early stage; v0.1.0 released on 2026-12-14, v0.2.0 in
-preparation (not yet released).** The core
+**Status: early stage; v0.1.0 released on 2026-12-14 and v0.2.0
+released on 2026-12-21.** The core
 described below is implemented and tested, and there is a simple local
 web UI. A real Ollama connection was verified on one Windows 11 Pro
 machine with a small CPU-only model (`qwen2.5:0.5b`) on 2026-12-16;
 larger models, GPU setups, and other environments are not verified yet
 (see the [verification report](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/1#issuecomment-7756596757)). No claim is made
-about users or adoption — there are none to report. See
+about adoption beyond one external quick-start trial reported on
+Windows 11 in [issue #3](https://github.com/shuimeiyou5-eng/local-first-ai-tutor/issues/3). See
 [ROADMAP.md](ROADMAP.md) for what is and is not built yet.
 
 **Write-up (Zenn):** [Built by a Technical High School Student: A Local
